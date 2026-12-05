@@ -50,7 +50,7 @@ export function AppointmentList({
         return (
           <li key={a.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-600">{i + 1}</div>
-            <div className="w-16 shrink-0 text-sm font-semibold text-slate-700" dir="ltr">
+            <div className="w-16 shrink-0 text-sm font-semibold text-slate-700">
               {fmtTime(a.startsAt, locale)}
             </div>
             <div className="min-w-0 flex-1">
