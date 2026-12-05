@@ -1,0 +1,61 @@
+# Clinic EMR: one-command install.
+#   1. Copy .env.example to .env and change the passwords (the install scripts do this for you)
+#   2. Run:  docker compose up -d
+#   3. Open http://localhost:8080 (or http://<this-computer's-IP>:8080 from other devices)
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: clinic
+      POSTGRES_USER: clinic
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      TZ: ${TZ:-Africa/Cairo}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic -d clinic"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: clinic-emr:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://clinic:${DB_PASSWORD}@db:5432/clinic
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      TZ: ${TZ:-Africa/Cairo}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "${APP_PORT:-8080}:3000"
+    volumes:
+      - app-data:/data/uploads:rw
+      - ./backups:/data/backups:ro
+
+  # Nightly backup of the database and uploaded files. Keeps the last 30 days in ./backups
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ:-Africa/Cairo}
+      BACKUP_HOUR: ${BACKUP_HOUR:-2}
+      KEEP_DAYS: ${KEEP_DAYS:-30}
+    volumes:
+      - ./backups:/backups
+      - app-data:/uploads:ro
+      - ./scripts/backup.sh:/backup.sh:ro
+    entrypoint: ["sh", "/backup.sh"]
+
+volumes:
+  db-data:
+  app-data:

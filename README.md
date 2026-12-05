@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clinic EMR · نظام العيادة
 
-## Getting Started
+**Free, open-source clinic management for private clinics.** Arabic and English, works on any computer, tablet or phone in the clinic, and keeps your data on your own machine.
 
-First, run the development server:
+**نظام مجاني ومفتوح المصدر لإدارة العيادات الخاصة.** عربي وإنجليزي، يعمل على أي كمبيوتر أو تابلت أو موبايل داخل العيادة، وبياناتك تبقى على جهازك أنت.
+
+---
+
+## Features · المميزات
+
+| | English | العربية |
+|---|---|---|
+| 👤 | Patient files: demographics, allergies, chronic conditions, medical/surgical/family history, uploaded labs and scans | ملف المريض: البيانات، الحساسية، الأمراض المزمنة، التاريخ المرضي والجراحي والعائلي، رفع التحاليل والأشعة |
+| 🔎 | Fast search by name (Arabic-aware: احمد finds أحمد), phone, national ID or file number | بحث سريع بالاسم (يتعرف على أ/ا و ة/ه)، الهاتف، الرقم القومي أو رقم الملف |
+| 📅 | Appointments with a week strip, walk-ins, live waiting queue, WhatsApp reminders | مواعيد بعرض أسبوعي، حضور بدون موعد، قائمة انتظار مباشرة، تذكير عبر واتساب |
+| 🩺 | Visits: vitals with BMI, complaint, examination, diagnosis, ICD-10, plan, follow-up date, last-visit summary | الزيارة: العلامات الحيوية ومؤشر كتلة الجسم، الشكوى، الفحص، التشخيص، ICD-10، الخطة، موعد المتابعة |
+| 💊 | Prescriptions that remember your drugs and doses, printed on an A5 letterhead with allergy warning | روشتة تحفظ أدويتك وجرعاتك تلقائياً، وتُطبع على ورق A5 باسم العيادة مع تنبيه الحساسية |
+| 💰 | Invoices, services price list, discounts, partial payments, cash / card / InstaPay / wallet, daily cash report, outstanding balances | فواتير، قائمة أسعار الخدمات، خصومات، دفعات جزئية، نقدي/بطاقة/إنستاباي/محفظة، تقرير الخزينة اليومي، المستحقات |
+| 📊 | Reports: revenue by day, visits, new patients, top diagnoses and services | تقارير: الإيراد اليومي، الزيارات، المرضى الجدد، أكثر التشخيصات والخدمات |
+| 🔐 | Roles (admin, doctor, nurse, reception), audit log of who opened which record, login lockout | صلاحيات (مدير، طبيب، تمريض، استقبال)، سجل بكل من فتح أي ملف، قفل بعد محاولات دخول خاطئة |
+| 💾 | Automatic nightly backups (30 days) plus a one-click download | نسخ احتياطي تلقائي كل ليلة (٣٠ يوماً) وتنزيل نسخة بضغطة زر |
+
+## Install in 5 minutes · التثبيت في ٥ دقائق
+
+See **[docs/INSTALL.md](docs/INSTALL.md)** for step-by-step instructions with pictures-in-words, in Arabic and English.
+
+راجع **[docs/INSTALL.md](docs/INSTALL.md)** لخطوات التثبيت بالتفصيل بالعربي والإنجليزي.
+
+Short version (any computer with [Docker](https://www.docker.com/products/docker-desktop/)):
+
+- **Windows:** double-click `install-windows.bat`
+- **Mac / Linux:** run `./install.sh`
+
+Then open **http://localhost:8080** and create your account. Other devices in the clinic use `http://<clinic-computer-IP>:8080`.
+
+## Backups · النسخ الاحتياطي
+
+Backups are written to the `backups` folder every night. Copy that folder to a USB drive or cloud storage regularly. Restoring is explained in **[docs/BACKUP.md](docs/BACKUP.md)**.
+
+## Data protection · حماية البيانات
+
+The system is designed to help clinics follow Egypt's Personal Data Protection Law (Law 151 of 2020): data stays on the clinic's own computer, every user has their own login and role, every access to a patient file is logged, passwords are hashed with bcrypt, and backups are automatic. See [docs/SECURITY.md](docs/SECURITY.md). The clinic remains responsible for how it uses the system.
+
+## For developers
+
+- Next.js 16 (App Router, server actions), TypeScript, Tailwind CSS 4
+- PostgreSQL 17 with Drizzle ORM; migrations in `drizzle/`, applied on start-up by `scripts/migrate.mjs`
+- Translations in `src/lib/i18n/{ar,en}.ts`
 
 ```bash
+cp .env.example .env    # set DATABASE_URL=postgres://... for local dev
+npm install
+npx drizzle-kit generate   # after changing src/db/schema.ts
+node --env-file=.env scripts/migrate.mjs
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contributions and translations are welcome. Licensed under the MIT licence.
