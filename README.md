@@ -1,10 +1,27 @@
 # Clinic EMR · نظام العيادة
 
+[![CI](https://github.com/athanassiosfaraj/clinic-emr/actions/workflows/ci.yml/badge.svg)](https://github.com/athanassiosfaraj/clinic-emr/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)](LICENSE)
+![Arabic & English](https://img.shields.io/badge/lang-%D8%B9%D8%B1%D8%A8%D9%8A%20%7C%20English-0d8571)
+
 **Free, open-source clinic management for private clinics.** Arabic and English, works on any computer, tablet or phone in the clinic, and keeps your data on your own machine.
 
 **نظام مجاني ومفتوح المصدر لإدارة العيادات الخاصة.** عربي وإنجليزي، يعمل على أي كمبيوتر أو تابلت أو موبايل داخل العيادة، وبياناتك تبقى على جهازك أنت.
 
+<p align="center">
+  <img src="docs/screenshots/10-dashboard.png" alt="Dashboard in Arabic" width="900">
+</p>
+
 ---
+
+## Screenshots · صور من النظام
+
+| | |
+|---|---|
+| ![Patient file](docs/screenshots/03-patient.png) **Patient file · ملف المريض** | ![Prescription print](docs/screenshots/06-rx-print.png) **Printed prescription · الروشتة** |
+| ![Prescription editor](docs/screenshots/05-rx-editor.png) **Writing a prescription · كتابة الروشتة** | ![Invoice](docs/screenshots/08-invoice.png) **Invoice and payments · الفاتورة** |
+| ![Appointments](docs/screenshots/04-appointments.png) **Appointments · المواعيد** | ![Reports](docs/screenshots/11-reports.png) **Reports · التقارير** |
+| ![English dashboard](docs/screenshots/15-dashboard-en.png) **Full English interface** | <img src="docs/screenshots/18-mobile.png" width="220" alt="Mobile"> **Works on phones · يعمل على الموبايل** |
 
 ## Features · المميزات
 
@@ -39,7 +56,7 @@ Backups are written to the `backups` folder every night. Copy that folder to a U
 
 ## Data protection · حماية البيانات
 
-The system is designed to help clinics follow Egypt's Personal Data Protection Law (Law 151 of 2020): data stays on the clinic's own computer, every user has their own login and role, every access to a patient file is logged, passwords are hashed with bcrypt, and backups are automatic. See [docs/SECURITY.md](docs/SECURITY.md). The clinic remains responsible for how it uses the system.
+The system is designed to help clinics follow Egypt's Personal Data Protection Law (Law 151 of 2020): data stays on the clinic's own computer, every user has their own login and role, every access to a patient file is logged, passwords are hashed with bcrypt, and backups are automatic. See [SECURITY.md](SECURITY.md). The clinic remains responsible for how it uses the system.
 
 ## For developers
 
@@ -55,4 +72,8 @@ node --env-file=.env scripts/migrate.mjs
 npm run dev
 ```
 
-Contributions and translations are welcome. Licensed under the MIT licence.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to get started. Contributions, bug reports from clinics and translations are all welcome.
+
+## Licence
+
+[MIT](LICENSE): free to use, change and share, including in commercial clinics.

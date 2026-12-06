@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem · مشكلة أمنية
+    url: https://github.com/athanassiosfaraj/clinic-emr/security/advisories/new
+    about: Report security issues privately. · أبلغ عن المشاكل الأمنية بشكل خاص.

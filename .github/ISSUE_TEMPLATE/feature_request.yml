@@ -1,0 +1,18 @@
+name: Feature request · اقتراح ميزة
+description: Suggest an idea for clinics · اقترح فكرة مفيدة للعيادات
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve in your clinic? · ما المشكلة التي تحلها في عيادتك؟
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · فكرتك
+  - type: input
+    id: specialty
+    attributes:
+      label: Specialty · التخصص

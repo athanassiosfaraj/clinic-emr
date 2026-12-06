@@ -25,4 +25,4 @@ This system is built to help private clinics in Egypt meet the requirements of t
 
 ## Reporting a problem
 
-If you find a security problem, please report it privately to the maintainers rather than opening a public issue.
+Please report security problems privately through [GitHub security advisories](https://github.com/athanassiosfaraj/clinic-emr/security/advisories/new), not in a public issue.

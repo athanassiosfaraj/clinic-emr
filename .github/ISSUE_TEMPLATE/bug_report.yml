@@ -1,0 +1,31 @@
+name: Bug report · الإبلاغ عن مشكلة
+description: Something isn't working · شيء لا يعمل كما يجب
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't include real patient names or data. · من فضلك لا تكتب أسماء أو بيانات مرضى حقيقيين.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? · ماذا حدث؟
+      description: Steps to reproduce, and what you expected. · الخطوات، وما الذي كنت تتوقعه.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version · النسخة
+      placeholder: v0.1
+  - type: dropdown
+    id: os
+    attributes:
+      label: Server computer · جهاز السيرفر
+      options: [Windows, macOS, Linux, Other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional) · السجلات
+      description: Output of `docker compose logs app --tail 100`
+      render: text
