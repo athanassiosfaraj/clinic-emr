@@ -1,0 +1,71 @@
+name: Windows installer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test the Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Inno Setup
+        run: choco upgrade innosetup -y --no-progress
+      - name: Cache downloads (Node, PostgreSQL, WinSW)
+        uses: actions/cache@v4
+        with:
+          path: installer/windows/cache/*.zip
+          key: win-downloads-v1-${{ hashFiles('installer/windows/build.ps1') }}
+      - name: Build installer
+        shell: powershell
+        run: .\installer\windows\build.ps1
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClinicEMR-Setup
+          path: installer/windows/output/*.exe
+          if-no-files-found: error
+      - name: Smoke test (install, backup, restore, upgrade, uninstall)
+        shell: powershell
+        run: |
+          $exe = (Get-ChildItem installer\windows\output\*.exe | Select-Object -First 1).FullName
+          .\installer\windows\smoke-test.ps1 -Installer $exe
+      - name: Logs
+        if: always()
+        shell: powershell
+        run: |
+          Get-ChildItem "$env:RUNNER_TEMP\setup-*.log" -ErrorAction SilentlyContinue | ForEach-Object { "----- $($_.Name)"; Get-Content $_ -Tail 60 }
+          Get-ChildItem "$env:ProgramData\ClinicEMR\logs" -File -ErrorAction SilentlyContinue | ForEach-Object { "----- $($_.Name)"; Get-Content $_.FullName -Tail 80 }
+          Get-ChildItem "$env:ProgramData\ClinicEMR\db\log" -File -ErrorAction SilentlyContinue | ForEach-Object { "----- $($_.Name)"; Get-Content $_.FullName -Tail 40 }
+
+  release:
+    name: Attach installer to the release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ClinicEMR-Setup
+      - run: gh release upload "${{ github.event.release.tag_name }}" *.exe --clobber --repo "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
