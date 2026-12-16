@@ -12,13 +12,22 @@ Write-Log "Program folder: $AppDir"
 Write-Log "Data folder:    $DataDir"
 
 $PgBin = Join-Path $AppDir 'pgsql\bin'
+
+# Patient data: only SYSTEM and Administrators may open it. The folder gets explicit
+# permissions; everything inside just inherits them.
+function Set-DataAcl {
+  $icacls = "$env:SystemRoot\System32\icacls.exe"
+  Invoke-Native $icacls @($DataDir, '/inheritance:r', '/grant:r', '*S-1-5-18:(OI)(CI)F', '*S-1-5-32-544:(OI)(CI)F', '/C', '/Q') | Out-Null
+  $me = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+  if ($me -ne 'S-1-5-18') { Invoke-Native $icacls @($DataDir, '/remove:g', "*$me", '/C', '/Q') -AllowFail | Out-Null }
+  Invoke-Native $icacls @((Join-Path $DataDir '*'), '/reset', '/T', '/C', '/Q') -AllowFail | Out-Null
+}
 $DbDir = Join-Path $DataDir 'db'
 
 try {
   foreach ($d in 'uploads', 'backups') { New-Item -ItemType Directory -Force -Path (Join-Path $DataDir $d) | Out-Null }
 
-  # Patient data: only SYSTEM and Administrators may read it.
-  Invoke-Native "$env:SystemRoot\System32\icacls.exe" @($DataDir, '/inheritance:r', '/grant:r', '*S-1-5-18:(OI)(CI)F', '*S-1-5-32-544:(OI)(CI)F', '/T', '/C', '/Q') | Out-Null
+  Set-DataAcl
 
   # ---- Settings (created once, then kept) ----
   $cfg = Read-Config
@@ -75,12 +84,12 @@ try {
     Set-Content -LiteralPath $pwFile -Value $cfg.DB_PASSWORD -Encoding ASCII -NoNewline
     # initdb drops admin rights while it runs, so let this user write here for a moment
     $me = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-    Invoke-Native "$env:SystemRoot\System32\icacls.exe" @($DataDir, '/grant', "*${me}:(OI)(CI)F", '/T', '/C', '/Q') | Out-Null
+    Invoke-Native "$env:SystemRoot\System32\icacls.exe" @($DataDir, '/grant', "*${me}:(OI)(CI)F", '/C', '/Q') | Out-Null
     try {
       Invoke-Native "$PgBin\initdb.exe" @('-D', $DbDir, '-U', 'clinic', "--pwfile=$pwFile", '-A', 'scram-sha-256', '-E', 'UTF8', '--no-locale') | Out-Null
     } finally {
       Remove-Item -LiteralPath $pwFile -Force -ErrorAction SilentlyContinue
-      if ($me -ne 'S-1-5-18') { Invoke-Native "$env:SystemRoot\System32\icacls.exe" @($DataDir, '/remove:g', "*$me", '/T', '/C', '/Q') -AllowFail | Out-Null }
+      Set-DataAcl
     }
   }
   # Our settings go in a separate file so upgrades can rewrite them safely.
@@ -100,8 +109,6 @@ try {
     'log_truncate_on_rotation = on',
     "log_filename = 'postgresql-%a.log'")
 
-  # Re-apply permissions so new files are covered too
-  Invoke-Native "$env:SystemRoot\System32\icacls.exe" @($DataDir, '/grant:r', '*S-1-5-18:(OI)(CI)F', '*S-1-5-32-544:(OI)(CI)F', '/T', '/C', '/Q') | Out-Null
 
   Invoke-Native "$PgBin\pg_ctl.exe" @('register', '-N', $DbService, '-D', $DbDir, '-S', 'auto', '-w', '-t', '120') | Out-Null
   Invoke-Native "$env:SystemRoot\System32\sc.exe" @('description', $DbService, 'Clinic EMR database (PostgreSQL)') | Out-Null
