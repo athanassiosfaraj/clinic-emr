@@ -1,0 +1,7 @@
+# Windows needs CRLF in batch files; Linux containers need LF in shell scripts
+# (Git for Windows would otherwise convert them and break the backup container).
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.txt text eol=crlf

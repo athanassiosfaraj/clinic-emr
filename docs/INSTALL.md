@@ -21,7 +21,7 @@
 
 ### الخطوة ٢: تشغيل النظام
 
-1. فك ضغط ملف النظام (clinic-emr.zip) في مكان ثابت، مثل `C:\clinic-emr`.
+1. حمّل ملف النظام من https://github.com/athanassiosfaraj/clinic-emr/releases/latest (اضغط على Source code (zip)) وفك ضغطه في مكان ثابت، مثل `C:\clinic-emr`.
 2. **ويندوز:** اضغط مرتين على `install-windows.bat`.
    **ماك/لينكس:** افتح Terminal داخل المجلد واكتب `./install.sh`.
 3. أول مرة تأخذ من ٥ إلى ١٠ دقائق (يحتاج إنترنت). بعدها سيفتح المتصفح على http://localhost:8080.
@@ -46,6 +46,7 @@
 ### مشاكل شائعة
 
 - **"Docker Desktop is not installed"**: ثبّت Docker Desktop وتأكد أنه يعمل.
+- **الملف يفتح ويغلق بسرعة**: تأكد أنك فككت ضغط الملف (Extract All) وشغّلت `install-windows.bat` من داخل المجلد وليس من داخل الملف المضغوط. إذا ظهر خطأ أثناء التثبيت سيُحفظ في ملف `install-log.txt` داخل المجلد، أرسله لمن يساعدك.
 - **الصفحة لا تفتح بعد التثبيت**: انتظر دقيقة ثم أعد تحميل الصفحة. أول تشغيل يأخذ وقتاً.
 - **نسيت كلمة مرور المدير**: يمكن لأي مدير آخر تغييرها من صفحة المستخدمين. إن لم يوجد، افتح Terminal داخل مجلد النظام واكتب:
   `docker compose exec app node scripts/reset-password.mjs اسم_المستخدم كلمة_المرور_الجديدة`
@@ -69,7 +70,7 @@
 
 ### Step 2: Start the system
 
-1. Unzip `clinic-emr.zip` somewhere permanent, for example `C:\clinic-emr`.
+1. Download the system from https://github.com/athanassiosfaraj/clinic-emr/releases/latest (click **Source code (zip)**) and unzip it somewhere permanent, for example `C:\clinic-emr`.
 2. **Windows:** double-click `install-windows.bat`.
    **Mac/Linux:** open a terminal in the folder and run `./install.sh`.
 3. The first run takes 5 to 10 minutes and needs internet. Your browser then opens http://localhost:8080.
@@ -102,6 +103,10 @@ Replace the folder's files with the new version (keep `.env` and the `backups` f
 | `COOKIE_SECURE` | Set to `true` only when served over HTTPS |
 
 Run `docker compose up -d` after changing `.env`.
+
+### If the installer shows an error
+
+The installer stops with a message in English and Arabic. Make sure you extracted the zip first (right-click, **Extract All**) and run `install-windows.bat` from the extracted folder. If building or starting fails, the details are saved to `install-log.txt` in the folder and opened in Notepad; send that file to whoever helps you.
 
 ### Reset a password
 
