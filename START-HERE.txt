@@ -1,0 +1,29 @@
+﻿Clinic EMR - how to install on Windows
+======================================
+
+1. Install Docker Desktop: https://www.docker.com/products/docker-desktop/
+2. Open Docker Desktop and wait until it says "Engine running".
+3. Extract this zip first (right-click the zip > Extract All), for example to C:\clinic-emr
+4. In the extracted folder, double-click install-windows.bat
+5. When it finishes, open http://localhost:8080 in your browser.
+
+If install-windows.bat does not work, do it by hand:
+  a. Open the extracted folder in File Explorer.
+  b. Click the address bar at the top, type  cmd  and press Enter. A black window opens.
+  c. Type this and press Enter:   copy .env.example .env
+  d. Type this and press Enter:   docker compose up -d --build
+  e. Wait 5 to 10 minutes, then open http://localhost:8080
+  If something fails, take a screenshot of the black window and send it.
+
+
+نظام العيادة - طريقة التثبيت على ويندوز
+======================================
+
+١. ثبّت برنامج Docker Desktop من الرابط أعلاه.
+٢. افتح Docker Desktop وانتظر حتى يظهر Engine running.
+٣. فك ضغط الملف أولاً (زر أيمن على الملف ثم Extract All)، مثلاً إلى C:\clinic-emr
+٤. داخل المجلد الجديد اضغط مرتين على install-windows.bat
+٥. بعد الانتهاء افتح المتصفح على http://localhost:8080
+
+إذا لم يعمل install-windows.bat نفّذ الخطوات a إلى e بالأعلى يدوياً،
+وإذا ظهر خطأ صوّر الشاشة السوداء وأرسلها.
