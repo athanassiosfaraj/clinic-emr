@@ -39,6 +39,10 @@
 
 ## Install in 5 minutes · التثبيت في ٥ دقائق
 
+**Windows (easiest, no Docker):** download `ClinicEMR-Setup-x.y.z.exe` from [Releases](https://github.com/athanassiosfaraj/clinic-emr/releases) and double-click it. See **[docs/INSTALL-WINDOWS.md](docs/INSTALL-WINDOWS.md)**.
+
+**ويندوز (الأسهل، بدون Docker):** حمّل `ClinicEMR-Setup-x.y.z.exe` من صفحة [Releases](https://github.com/athanassiosfaraj/clinic-emr/releases) واضغط عليه مرتين. التفاصيل في **[docs/INSTALL-WINDOWS.md](docs/INSTALL-WINDOWS.md)**.
+
 See **[docs/INSTALL.md](docs/INSTALL.md)** for step-by-step instructions with pictures-in-words, in Arabic and English.
 
 راجع **[docs/INSTALL.md](docs/INSTALL.md)** لخطوات التثبيت بالتفصيل بالعربي والإنجليزي.

@@ -1,0 +1,21 @@
+<!-- WinSW service definition for the Clinic EMR web app. -->
+<service>
+  <id>ClinicEMR</id>
+  <name>Clinic EMR</name>
+  <description>Clinic EMR web app (http://localhost). Needs the ClinicEMR-Database service.</description>
+  <executable>%BASE%\..\node\node.exe</executable>
+  <arguments>"%BASE%\start.mjs"</arguments>
+  <workingdirectory>%BASE%\..\app</workingdirectory>
+  <env name="CLINIC_DATA" value="%ProgramData%\ClinicEMR" />
+  <startmode>Automatic</startmode>
+  <depend>ClinicEMR-Database</depend>
+  <onfailure action="restart" delay="10 sec" />
+  <onfailure action="restart" delay="30 sec" />
+  <resetfailure>1 hour</resetfailure>
+  <stoptimeout>15 sec</stoptimeout>
+  <logpath>%ProgramData%\ClinicEMR\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>5120</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>
