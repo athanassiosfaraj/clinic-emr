@@ -9,6 +9,13 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+docker info >nul 2>nul
+if errorlevel 1 (
+  echo Docker Desktop is not running. Open Docker Desktop, wait until it says "Engine running", then run this file again.
+  echo برجاء فتح برنامج Docker Desktop والانتظار حتى يظهر Engine running ثم تشغيل هذا الملف مرة أخرى.
+  pause
+  exit /b 1
+)
 if not exist .env (
   powershell -NoProfile -Command "$r={param($n) -join ((48..57)+(65..90)+(97..122) | Get-Random -Count $n | %% {[char]$_})}; (Get-Content .env.example) -replace '^DB_PASSWORD=.*', ('DB_PASSWORD=' + (& $r 32)) -replace '^SESSION_SECRET=.*', ('SESSION_SECRET=' + (& $r 48)) | Set-Content -Encoding ascii .env"
   echo Created .env with random passwords.

@@ -21,7 +21,7 @@
 
 ### الخطوة ٢: تشغيل النظام
 
-1. فك ضغط ملف النظام (clinic-emr.zip) في مكان ثابت، مثل `C:\clinic-emr`.
+1. حمّل ملف النظام من https://github.com/athanassiosfaraj/clinic-emr/releases/latest (اضغط على Source code (zip)) وفك ضغطه في مكان ثابت، مثل `C:\clinic-emr`.
 2. **ويندوز:** اضغط مرتين على `install-windows.bat`.
    **ماك/لينكس:** افتح Terminal داخل المجلد واكتب `./install.sh`.
 3. أول مرة تأخذ من ٥ إلى ١٠ دقائق (يحتاج إنترنت). بعدها سيفتح المتصفح على http://localhost:8080.
@@ -69,7 +69,7 @@
 
 ### Step 2: Start the system
 
-1. Unzip `clinic-emr.zip` somewhere permanent, for example `C:\clinic-emr`.
+1. Download the system from https://github.com/athanassiosfaraj/clinic-emr/releases/latest (click **Source code (zip)**) and unzip it somewhere permanent, for example `C:\clinic-emr`.
 2. **Windows:** double-click `install-windows.bat`.
    **Mac/Linux:** open a terminal in the folder and run `./install.sh`.
 3. The first run takes 5 to 10 minutes and needs internet. Your browser then opens http://localhost:8080.
